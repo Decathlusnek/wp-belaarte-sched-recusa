@@ -1,0 +1,241 @@
+{
+  "version": "7.3",
+  "screens": [
+    {
+      "id": "MOTIVO",
+      "title": "Motivo da recusa",
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "form",
+            "children": [
+              {
+                "type": "TextSubheading",
+                "text": "Título"
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "label": "Escolha uma opção:",
+                "name": "Choose_one",
+                "data-source": [
+                  { "id": "0_Dinheiro", "title": "Motivos financeiros" },
+                  { "id": "1_NoInteresse", "title": "Não tenho interesse" },
+                  { "id": "2_Link", "title": "Já tenho as fotos digitais" },
+                  { "id": "3_Fornecedor", "title": "Comprei de outra empresa" },
+                  { "id": "4_Outro", "title": "Outros? Especifique:" }
+                ],
+                "required": true
+              },
+              {
+                "type": "TextArea",
+                "name": "Leave_a_comment",
+                "label": "Nos conte mais",
+                "required": false
+              },
+              {
+                "type": "Footer",
+                "label": "Seguinte",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "RATE"
+                  },
+                  "payload": {
+                    "screen_0_Choose_one_0": "${form.Choose_one}",
+                    "screen_0_Leave_a_comment_1": "${form.Leave_a_comment}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "RATE",
+      "title": "Feedback 2 de 2",
+      "data": {
+        "screen_0_Choose_one_0": {
+          "type": "string",
+          "__example__": "0_Dinheiro"
+        },
+        "screen_0_Leave_a_comment_1": {
+          "type": "string",
+          "__example__": "Comentario"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "form",
+            "children": [
+              {
+                "type": "TextSubheading",
+                "text": "Avalie os seguintes processos:"
+              },
+              {
+                "type": "Dropdown",
+                "label": "Atendimento",
+                "required": true,
+                "name": "Customer_service",
+                "data-source": [
+                  { "id": "0_Excelentes", "title": "★★★★★ • Excelentes!!! (5/5)" },
+                  { "id": "1_Boas", "title": "★★★★☆ • Boas (4/5)" },
+                  { "id": "2_NS/NR", "title": "★★★☆☆ • Não Sabe (3/5)" },
+                  { "id": "3_Fracos", "title": "★★☆☆☆ • Fracas (2/5)" },
+                  { "id": "4_Péssimos", "title": "★☆☆☆☆ • Péssimos (1/5)" },
+                  { "id": "5_NA", "title": "☆☆☆☆☆ • N/A (0/0)" }
+                ]
+              },
+              {
+                "type": "Dropdown",
+                "label": "Confraternizações",
+                "required": true,
+                "name": "Eventos",
+                "data-source": [
+                  { "id": "0_Excelentes", "title": "★★★★★ • Excelentes!!! (5/5)" },
+                  { "id": "1_Boas", "title": "★★★★☆ • Boas (4/5)" },
+                  { "id": "2_NS/NR", "title": "★★★☆☆ • Não Sabe (3/5)" },
+                  { "id": "3_Fracos", "title": "★★☆☆☆ • Fracas (2/5)" },
+                  { "id": "4_Péssimos", "title": "★☆☆☆☆ • Péssimos (1/5)" },
+                  { "id": "5_NA", "title": "☆☆☆☆☆ • N/A (0/0)" }
+                ]
+              },
+              {
+                "type": "Dropdown",
+                "label": "Informação/Claridade",
+                "required": true,
+                "name": "Comm_Processo",
+                "data-source": [
+                  { "id": "0_Excelentes", "title": "★★★★★ • Excelentes!!! (5/5)" },
+                  { "id": "1_Boas", "title": "★★★★☆ • Boas (4/5)" },
+                  { "id": "2_NS/NR", "title": "★★★☆☆ • Não Sabe (3/5)" },
+                  { "id": "3_Fracos", "title": "★★☆☆☆ • Fracas (2/5)" },
+                  { "id": "4_Péssimos", "title": "★☆☆☆☆ • Péssimos (1/5)" },
+                  { "id": "5_NA", "title": "☆☆☆☆☆ • N/A (0/0)" }
+                ]
+              },
+              {
+                "type": "Dropdown",
+                "label": "Atendimento entrega",
+                "required": true,
+                "name": "Delivery",
+                "data-source": [
+                  { "id": "0_Excelentes", "title": "★★★★★ • Excelentes!!! (5/5)" },
+                  { "id": "1_Boas", "title": "★★★★☆ • Boas (4/5)" },
+                  { "id": "2_NS/NR", "title": "★★★☆☆ • Não Sabe (3/5)" },
+                  { "id": "3_Fracos", "title": "★★☆☆☆ • Fracas (2/5)" },
+                  { "id": "4_Péssimos", "title": "★☆☆☆☆ • Péssimos (1/5)" },
+                  { "id": "5_NA", "title": "☆☆☆☆☆ • N/A (0/0)" }
+                ]
+              },
+              {
+                "type": "TextArea",
+                "label": "Nos ajude a melhorar",
+                "required": false,
+                "name": "Observacao"
+              },
+              {
+                "type": "Footer",
+                "label": "Ir para Agendamento",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "AGENDAR"
+                  },
+                  "payload": {
+                    "screen_0_Choose_one_0": "${data.screen_0_Choose_one_0}",
+                    "screen_0_Leave_a_comment_1": "${data.screen_0_Leave_a_comment_1}",
+                    "screen_1_Customer_service_0": "${form.Customer_service}",
+                    "screen_1_Eventos_1": "${form.Eventos}",
+                    "screen_1_Comm_Processo_2": "${form.Comm_Processo}",
+                    "screen_1_Delivery_3": "${form.Delivery}",
+                    "screen_1_Observacao_4": "${form.Observacao}",
+                    "available_slots": [
+                      { "id": "default", "title": "Buscando horários..." }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "AGENDAR",
+      "title": "Agendamento",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "screen_0_Choose_one_0": { "type": "string", "__example__": "0" },
+        "screen_0_Leave_a_comment_1": { "type": "string", "__example__": "0" },
+        "screen_1_Customer_service_0": { "type": "string", "__example__": "0" },
+        "screen_1_Eventos_1": { "type": "string", "__example__": "0" },
+        "screen_1_Comm_Processo_2": { "type": "string", "__example__": "0" },
+        "screen_1_Delivery_3": { "type": "string", "__example__": "0" },
+        "screen_1_Observacao_4": { "type": "string", "__example__": "0" },
+        "available_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" }
+            }
+          },
+          "__example__": [
+            { "id": "2026-05-13T10:00:00Z", "title": "Quarta-feira 10:00" }
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "booking_form",
+            "children": [
+              {
+                "type": "TextSubheading",
+                "text": "Escolha seu horário (Ter-Dom):"
+              },
+              {
+                "type": "Dropdown",
+                "label": "Horários Disponíveis",
+                "name": "selected_time",
+                "data-source": "${data.available_slots}",
+                "required": true
+              },
+              {
+                "type": "Footer",
+                "label": "Finalizar Agendamento",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "motivo_recusa": "${data.screen_0_Choose_one_0}",
+                    "comentario_recusa": "${data.screen_0_Leave_a_comment_1}",
+                    "nota_atendimento": "${data.screen_1_Customer_service_0}",
+                    "nota_eventos": "${data.screen_1_Eventos_1}",
+                    "nota_processo": "${data.screen_1_Comm_Processo_2}",
+                    "nota_entrega": "${data.screen_1_Delivery_3}",
+                    "observacoes_finais": "${data.screen_1_Observacao_4}",
+                    "horario_agendado": "${form.selected_time}",
+                    "calendar": "belaarte.juanfelipe@gmail.com"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
